@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+
+# Generated data is committed (data/world, data/holdout) so the demo needs no generator dependencies.
+# Recorded Claude runs are committed too (backend/fixtures/llm), once recorded.
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+infra/terraform/**/.terraform/
+infra/terraform/**/*.tfstate*
+infra/terraform/**/*.tfvars
+!infra/terraform/**/example.tfvars
+
+# OS
+.DS_Store

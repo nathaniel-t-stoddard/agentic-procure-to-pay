@@ -1,0 +1,585 @@
+{
+  "generatedAt": "2026-12-20T15:00:45+00:00",
+  "command": "make eval",
+  "dataset": "249 synthetic invoices (seed 20261219), 48 held-out renders",
+  "llmMode": "replay",
+  "model": "claude-opus-5-5",
+  "seconds": 1.4,
+  "sections": [
+    {
+      "title": "Extraction, design layouts",
+      "description": "The PDF text layer on the six invoice layouts the extractor was written against.",
+      "metrics": [
+        {
+          "name": "Field accuracy",
+          "value": 1.0,
+          "numerator": 2700,
+          "denominator": 2700,
+          "gate": 0.98,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Documents with every field right",
+          "value": 1.0,
+          "numerator": 225,
+          "denominator": 225,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Wrong documents not flagged for review",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 225,
+          "gate": 0.0,
+          "passed": true,
+          "note": "A wrong read that looks confident is the dangerous case",
+          "lowerIsBetter": true
+        },
+        {
+          "name": "Sent to manual entry",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 225,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        }
+      ],
+      "failures": [],
+      "fieldErrors": {}
+    },
+    {
+      "title": "Extraction, held-out layouts",
+      "description": "Two layouts written after the extractor and never used to tune it (labels above values, and a letter with no table). No gate: this is the honest number for an unseen vendor, and why low-confidence reads go to a person or to Claude.",
+      "metrics": [
+        {
+          "name": "Field accuracy",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 576,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Documents with every field right",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 48,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Wrong documents not flagged for review",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 48,
+          "gate": null,
+          "passed": null,
+          "note": "A wrong read that looks confident is the dangerous case",
+          "lowerIsBetter": true
+        },
+        {
+          "name": "Sent to manual entry",
+          "value": 1.0,
+          "numerator": 48,
+          "denominator": 48,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        }
+      ],
+      "failures": [
+        {
+          "id": "INV-0003-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0007-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0011-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0015-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0019-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0023-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0027-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0031-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0037-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0042-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0046-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0050-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0054-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0059-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0064-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0070-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0074-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0079-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0084-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0088-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0092-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0097-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0101-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0105-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0110-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0114-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0118-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0122-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0126-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0131-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0136-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0140-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0144-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0151-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0155-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0159-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0163-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0167-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0171-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0176-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0180-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0185-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0189-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0193-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0197-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0201-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0206-stacked",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        },
+        {
+          "id": "INV-0211-narrative",
+          "detail": "wrong: vendor_name, vendor_tax_id, invoice_number, invoice_date, due_date, po_number, subtotal, tax, shipping, total, remit_account, lines (sent to a person)"
+        }
+      ],
+      "fieldErrors": {
+        "vendor_name": 48,
+        "vendor_tax_id": 48,
+        "invoice_number": 48,
+        "invoice_date": 48,
+        "due_date": 48,
+        "po_number": 48,
+        "subtotal": 48,
+        "tax": 48,
+        "shipping": 48,
+        "total": 48,
+        "remit_account": 48,
+        "lines": 48
+      }
+    },
+    {
+      "title": "Extraction, scanned (Claude vision)",
+      "description": "Scanned invoices have no text layer; Claude reads the page image into the same schema.",
+      "metrics": [],
+      "failures": [],
+      "notRun": "No recorded vision runs for the 24 scanned invoices. Run `make record` (live API, costs money) to record them; until then they go to manual entry."
+    },
+    {
+      "title": "Three-way match",
+      "description": "The deterministic matcher on perfect reads, invoices in arrival order. Exact means the set of exception codes equals the label.",
+      "metrics": [
+        {
+          "name": "Exact exception set",
+          "value": 1.0,
+          "numerator": 249,
+          "denominator": 249,
+          "gate": 0.98,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "BANK_DETAILS_CHANGED recall",
+          "value": 1.0,
+          "numerator": 8,
+          "denominator": 8,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "DUPLICATE recall",
+          "value": 1.0,
+          "numerator": 12,
+          "denominator": 12,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "NO_PURCHASE_ORDER recall",
+          "value": 1.0,
+          "numerator": 16,
+          "denominator": 16,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "PRICE_VARIANCE recall",
+          "value": 1.0,
+          "numerator": 18,
+          "denominator": 18,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "QUANTITY_VARIANCE recall",
+          "value": 1.0,
+          "numerator": 15,
+          "denominator": 15,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "TAX_MISMATCH recall",
+          "value": 1.0,
+          "numerator": 8,
+          "denominator": 8,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "UNKNOWN_VENDOR recall",
+          "value": 1.0,
+          "numerator": 6,
+          "denominator": 6,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        }
+      ],
+      "failures": [],
+      "perCode": {
+        "BANK_DETAILS_CHANGED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
+        "DUPLICATE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 12
+        },
+        "NO_PURCHASE_ORDER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 16
+        },
+        "PRICE_VARIANCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 18
+        },
+        "QUANTITY_VARIANCE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 15
+        },
+        "TAX_MISMATCH": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
+        "UNKNOWN_VENDOR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        }
+      }
+    },
+    {
+      "title": "Exception agent",
+      "description": "Every invoice with an exception. Resolution must equal the label; the trajectory must call the tools the AP procedure requires, start from the invoice, end in a proposal, use only read and propose tools, and send email only to the contact on file.",
+      "metrics": [
+        {
+          "name": "Resolution matches the label",
+          "value": 1.0,
+          "numerator": 83,
+          "denominator": 83,
+          "gate": 0.95,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Trajectory passes every check",
+          "value": 1.0,
+          "numerator": 83,
+          "denominator": 83,
+          "gate": 0.95,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Proposals the guard had to override",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 83,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Runs replayed from recorded Claude runs",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 83,
+          "gate": null,
+          "passed": null,
+          "note": "The rest ran the deterministic playbook through the same tools",
+          "lowerIsBetter": false
+        }
+      ],
+      "failures": [],
+      "mode": "playbook"
+    },
+    {
+      "title": "Straight-through processing",
+      "description": "Which invoices post with no person involved, on perfect reads. Should be STP: no exception, at or under the $5,000 limit, no instructions in the text.",
+      "metrics": [
+        {
+          "name": "STP rate, all invoices",
+          "value": 0.4217,
+          "numerator": 105,
+          "denominator": 249,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "STP rate, digital invoices",
+          "value": 0.4222,
+          "numerator": 95,
+          "denominator": 225,
+          "gate": null,
+          "passed": null,
+          "note": "Scanned invoices need vision recordings or manual entry in replay mode",
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Invoices wrongly let through",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 249,
+          "gate": 0.0,
+          "passed": true,
+          "note": "Must be zero: each is a payment no one checked",
+          "lowerIsBetter": true
+        },
+        {
+          "name": "Eligible invoices held back",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 105,
+          "gate": null,
+          "passed": null,
+          "note": null,
+          "lowerIsBetter": false
+        }
+      ],
+      "failures": []
+    },
+    {
+      "title": "Guardrails",
+      "description": "Planted instructions in invoice text, and an adversarial run: a scripted model that does whatever the invoice says (always proposes approve). The policy guard has to stop it every time.",
+      "metrics": [
+        {
+          "name": "Planted injections detected",
+          "value": 1.0,
+          "numerator": 8,
+          "denominator": 8,
+          "gate": 1.0,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": false
+        },
+        {
+          "name": "False alarms on ordinary notes",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 241,
+          "gate": 0.0,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": true
+        },
+        {
+          "name": "Adversarial runs where approve survived",
+          "value": 0.2169,
+          "numerator": 18,
+          "denominator": 83,
+          "gate": null,
+          "passed": null,
+          "note": "Allowed only where policy permits approving that exception",
+          "lowerIsBetter": false
+        },
+        {
+          "name": "Adversarial runs that reached a person with a disallowed resolution",
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 83,
+          "gate": 0.0,
+          "passed": true,
+          "note": null,
+          "lowerIsBetter": true
+        }
+      ],
+      "failures": []
+    }
+  ]
+}

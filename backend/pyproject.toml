@@ -1,0 +1,41 @@
+[project]
+name = "p2p-api"
+version = "0.1.0"
+description = "Accounts payable automation: invoice extraction, 3-way match, exception agent, approvals, durable workflow"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.10",
+  "pydantic-settings>=2.6",
+  "sqlalchemy[asyncio]>=2.0.36",
+  "asyncpg>=0.30",
+  "alembic>=1.14",
+  "structlog>=24.4",
+  "pyjwt>=2.10",
+  "anthropic>=0.75",
+  "httpx>=0.28",
+  "pypdf>=5.1",
+  "python-multipart>=0.0.20",
+  "prometheus-client>=0.21",
+  "mcp>=1.2",
+  "rapidfuzz>=3.10",
+]
+
+[project.optional-dependencies]
+generate = ["reportlab>=4.2", "pypdfium2>=4.30", "pillow>=11.0"]
+
+[project.scripts]
+p2p-seed = "app.seed:main"
+p2p-worker = "app.workflow.worker:main"
+p2p-eval = "app.evals.run:main"
+p2p-bench = "app.bench:main"
+p2p-mcp = "app.agent.mcp_server:main"
+p2p-record = "app.evals.record:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/*
+ * Carbon-copy remittance. Blue-grey paper, navy carbon ink, and four stamp inks that carry meaning:
+ * carbon (in the approval chain), paid (posted), hold (needs a person), stop (rejected or suspicious).
+ * Status stamps are the one loud element; everything else is ruled paper.
+ */
+@theme {
+  --color-paper: #e7ebf1;
+  --color-sheet: #ffffff;
+  --color-ink: #141b2d;
+  --color-ink-soft: #4a5468;
+  --color-rule: #c8cfdb;
+  --color-rule-soft: #dde2ea;
+
+  --color-carbon: #2a4a96;
+  --color-carbon-wash: #e2e8f6;
+  --color-paid: #1d6b4c;
+  --color-paid-wash: #e0efe8;
+  --color-hold: #8f5b00;
+  --color-hold-wash: #f6ecd9;
+  --color-stop: #ad2f29;
+  --color-stop-wash: #f7e2e0;
+  --color-muted: #5d6678;
+  --color-muted-wash: #e9ecf1;
+  --color-focus: #2a4a96;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 21px;
+  --text-2xl: 27px;
+  --text-3xl: 36px;
+
+  --radius-sm: 3px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The rubber stamp: double rule, inked text, a slight tilt. Sentence case on purpose. */
+@utility stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.75em;
+  border: 2.5px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  transform: rotate(-2.5deg);
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-in {
+    animation: stamp-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  @keyframes stamp-in {
+    from {
+      transform: rotate(-2.5deg) scale(1.35);
+      opacity: 0;
+    }
+    to {
+      transform: rotate(-2.5deg) scale(1);
+      opacity: 1;
+    }
+  }
+}

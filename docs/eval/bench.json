@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-20T14:28:52+00:00",
+  "machine": "Darwin arm64",
+  "python": "3.12.4",
+  "runs": [
+    {
+      "workers": 1,
+      "chaos": 0.1,
+      "invoices": 249,
+      "wallSeconds": 8.75,
+      "invoicesPerSecond": 28.5,
+      "stages": [
+        {
+          "kind": "extract",
+          "jobs": 249,
+          "p50_ms": 13.5,
+          "p95_ms": 17.5,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "match",
+          "jobs": 225,
+          "p50_ms": 10.8,
+          "p95_ms": 13.0,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "post",
+          "jobs": 96,
+          "p50_ms": 7.7,
+          "p95_ms": 721.0,
+          "retries": 11,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "agent",
+          "jobs": 75,
+          "p50_ms": 9.0,
+          "p95_ms": 10.7,
+          "retries": 0,
+          "not_succeeded": 0
+        }
+      ],
+      "byStatus": {
+        "posted": 96,
+        "exception": 75,
+        "pending_approval": 54,
+        "needs_entry": 24
+      },
+      "outbox": {
+        "pending": 104
+      },
+      "erpPostings": 96,
+      "postedInvoices": 96,
+      "deadJobs": 0,
+      "exactlyOnce": true
+    },
+    {
+      "workers": 4,
+      "chaos": 0.1,
+      "invoices": 249,
+      "wallSeconds": 3.81,
+      "invoicesPerSecond": 65.3,
+      "stages": [
+        {
+          "kind": "extract",
+          "jobs": 249,
+          "p50_ms": 24.9,
+          "p95_ms": 38.1,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "match",
+          "jobs": 225,
+          "p50_ms": 14.2,
+          "p95_ms": 17.6,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "agent",
+          "jobs": 75,
+          "p50_ms": 12.7,
+          "p95_ms": 17.1,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "post",
+          "jobs": 96,
+          "p50_ms": 11.6,
+          "p95_ms": 253.1,
+          "retries": 11,
+          "not_succeeded": 0
+        }
+      ],
+      "byStatus": {
+        "posted": 96,
+        "exception": 75,
+        "pending_approval": 54,
+        "needs_entry": 24
+      },
+      "outbox": {
+        "pending": 104
+      },
+      "erpPostings": 96,
+      "postedInvoices": 96,
+      "deadJobs": 0,
+      "exactlyOnce": true
+    },
+    {
+      "workers": 8,
+      "chaos": 0.1,
+      "invoices": 249,
+      "wallSeconds": 3.24,
+      "invoicesPerSecond": 76.9,
+      "stages": [
+        {
+          "kind": "extract",
+          "jobs": 249,
+          "p50_ms": 46.5,
+          "p95_ms": 64.6,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "match",
+          "jobs": 225,
+          "p50_ms": 23.7,
+          "p95_ms": 30.3,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "agent",
+          "jobs": 75,
+          "p50_ms": 19.5,
+          "p95_ms": 23.5,
+          "retries": 0,
+          "not_succeeded": 0
+        },
+        {
+          "kind": "post",
+          "jobs": 96,
+          "p50_ms": 17.0,
+          "p95_ms": 201.2,
+          "retries": 11,
+          "not_succeeded": 0
+        }
+      ],
+      "byStatus": {
+        "posted": 96,
+        "exception": 75,
+        "pending_approval": 54,
+        "needs_entry": 24
+      },
+      "outbox": {
+        "pending": 104
+      },
+      "erpPostings": 96,
+      "postedInvoices": 96,
+      "deadJobs": 0,
+      "exactlyOnce": true
+    }
+  ]
+}

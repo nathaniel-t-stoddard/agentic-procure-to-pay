@@ -1,0 +1,118 @@
+# One command: `docker compose up --build` -> Postgres with roles, migrations + seeded inbox, mock ERP, Mailpit,
+# API, workflow worker, web.
+#   web http://localhost:3104   api http://localhost:8104/docs   erp http://localhost:9401/docs
+#   mailpit http://localhost:9402 (email the workflow sent)
+name: p2p
+
+x-backend: &backend
+  build: {context: ., dockerfile: backend/Dockerfile}
+  image: p2p-api:latest
+
+# Settings every backend process reads. Each service adds only the credentials it uses: the API gets the ERP
+# read token only; the worker also gets the write token; neither gets the schema owner's password.
+x-common-env: &common-env
+  ENVIRONMENT: ${ENVIRONMENT:-demo}
+  LLM_MODE: ${LLM_MODE:-replay}
+  AGENT_MODE: ${AGENT_MODE:-auto}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  ERP_URL: http://erp:9401
+  ERP_READ_TOKEN: ${ERP_READ_TOKEN:-local-compose-erp-read-token}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      P2P_OWNER_PASSWORD: ${P2P_OWNER_PASSWORD:-p2p_owner}
+      P2P_APP_PASSWORD: ${P2P_APP_PASSWORD:-p2p_app}
+    ports: ["5404:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/db/init-roles.sh:/docker-entrypoint-initdb.d/10-init-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d p2p"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["9402:8025", "9403:1025"]
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+
+  erp:
+    <<: *backend
+    command: ["mock-erp"]
+    ports: ["9401:9401"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: "9401"
+      ERP_WORLD: /app/data/world/erp.json
+      ERP_READ_TOKEN: ${ERP_READ_TOKEN:-local-compose-erp-read-token}
+      ERP_WRITE_TOKEN: ${ERP_WRITE_TOKEN:-local-compose-erp-write-token}
+      CHAOS_FAILURE_RATE: ${CHAOS_FAILURE_RATE:-0.05}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9401/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # one-shot: migrations as the owner, then the seeded inbox as the app role
+  migrate:
+    <<: *backend
+    command: ["/app/backend/docker/migrate-and-seed.sh"]
+    environment:
+      <<: *common-env
+      DATABASE_OWNER_URL: postgresql+asyncpg://p2p_owner:${P2P_OWNER_PASSWORD:-p2p_owner}@db:5432/p2p
+      DATABASE_URL: postgresql+asyncpg://p2p_app:${P2P_APP_PASSWORD:-p2p_app}@db:5432/p2p
+    healthcheck: {disable: true}
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *backend
+    ports: ["8104:8000"]
+    environment:
+      <<: *common-env
+      DATABASE_URL: postgresql+asyncpg://p2p_app:${P2P_APP_PASSWORD:-p2p_app}@db:5432/p2p
+      DATABASE_OWNER_URL: ""
+      JWT_SECRET: ${JWT_SECRET:-local-compose-secret-change-me-0123456789}
+      CORS_ORIGINS: '["http://localhost:3104"]'
+      UPLOADS_ENABLED: ${UPLOADS_ENABLED:-true}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  worker:
+    <<: *backend
+    command: ["p2p-worker"]
+    environment:
+      <<: *common-env
+      DATABASE_URL: postgresql+asyncpg://p2p_app:${P2P_APP_PASSWORD:-p2p_app}@db:5432/p2p
+      DATABASE_OWNER_URL: ""
+      ERP_WRITE_TOKEN: ${ERP_WRITE_TOKEN:-local-compose-erp-write-token}
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      SLACK_WEBHOOK_URL: http://erp:9401/slack/webhook
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      METRICS_PORT: "9100"
+    healthcheck: {disable: true}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      erp: {condition: service_healthy}
+      mailpit: {condition: service_started}
+
+  web:
+    build:
+      context: frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8104
+    image: p2p-web:latest
+    ports: ["3104:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata:
