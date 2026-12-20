@@ -5,7 +5,9 @@ date formats (ISO, US, European, spelled-out), where the PO reference sits, colu
 are labelled "Amount due" or "Balance". Scanned invoices are rasterized, tilted, noised and saved with no text
 layer, so only an extractor that reads images can get their fields.
 
-Output is byte-for-byte reproducible: reportlab runs in invariant mode and the scan noise is seeded.
+Digital PDFs are byte-for-byte reproducible on any platform: reportlab runs in invariant mode. Scans are
+reproducible on one platform (the noise is seeded), but pdfium's rasterizing and the JPEG encoder differ
+between platforms, so CI checks their structure instead (check_reproducible.py).
 """
 
 from __future__ import annotations

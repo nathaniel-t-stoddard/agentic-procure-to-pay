@@ -51,7 +51,7 @@ jobs:
           uv run --frozen python data/generators/world.py
           uv run --frozen python data/generators/render.py
           uv run --frozen python data/generators/holdout.py
-          git diff --exit-code --stat data/
+          uv run --frozen python data/generators/check_reproducible.py
       - name: Database roles (the same script the compose Postgres runs)
         run: POSTGRES_USER=postgres POSTGRES_DB=postgres sh infra/db/init-roles.sh
       - name: Unit and integration tests - workflow, SoD, chaos, audit (coverage floor 80%)
