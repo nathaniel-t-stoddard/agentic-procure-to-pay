@@ -147,6 +147,10 @@ minute by Cloud Scheduler, and secrets to Secret Manager, with one service accou
 the worker can read the ERP write token. Postgres on Neon, the web app on Vercel. Steps in the
 [runbook](docs/runbook.md#deploy-to-google-cloud-free-tier).
 
+## Working on this repo
+
+[AGENTS.md](AGENTS.md) is the hand-off guide for AI coding agents and new engineers: a map of the code, the commands, the invariants that must not break, known gaps and how to verify a change. `CLAUDE.md` points Claude Code at it.
+
 ## License
 
 MIT
