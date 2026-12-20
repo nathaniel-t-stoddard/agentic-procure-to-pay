@@ -29,6 +29,9 @@ jobs:
         env: {POSTGRES_USER: postgres, POSTGRES_PASSWORD: postgres, POSTGRES_DB: postgres}
         ports: ["5404:5432"]
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
+      mailpit:  # the integration tests send the workflow's email to it, as `make db` does locally
+        image: axllent/mailpit:v1.27
+        ports: ["9403:1025"]
     env:
       PGHOST: localhost
       PGPORT: "5404"

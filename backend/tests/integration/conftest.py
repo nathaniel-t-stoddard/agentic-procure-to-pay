@@ -1,7 +1,9 @@
 """Integration fixtures: a throwaway Postgres database with the real schema and roles, the whole synthetic
 inbox pushed through four concurrent workers, and the mock ERP running in-process with chaos turned on.
 
-Requires Postgres (``docker compose up -d db``); tests are skipped when it is unreachable.
+Requires Postgres and Mailpit (``make db``); tests are skipped when Postgres is unreachable. Slack-style
+webhooks go over real HTTP to a chaos-free copy of the mock ERP that the fixtures serve on a free local port,
+so the outbox tests do not depend on a running stack.
 ``TEST_DATABASE_ADMIN_URL`` is a superuser connection used only to create and drop ``p2p_test``. The roles
 come from infra/db/init-roles.sh.
 """
@@ -11,9 +13,12 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import socket
 import subprocess
 import sys
-from collections.abc import AsyncIterator
+import threading
+import time
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -79,6 +84,35 @@ def erp_app() -> Any:
     )
 
 
+@pytest.fixture(scope="session")
+def webhook_url() -> Iterator[str]:
+    """Serve the mock ERP's /slack/webhook over real HTTP (the outbox uses its own HTTP client)."""
+    import uvicorn
+
+    from mock_erp.main import create_app
+
+    app = create_app(
+        json.loads((WORLD / "erp.json").read_text()),
+        chaos=0.0,
+        read_token="webhook-only-read-token",
+        write_token="webhook-only-write-token",
+    )
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    deadline = time.monotonic() + 10
+    while not server.started:
+        if time.monotonic() > deadline:
+            pytest.fail("webhook receiver did not start")
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}/slack/webhook"
+    server.should_exit = True
+    thread.join(5)
+
+
 def make_deps(erp_app: Any, tmp: Path) -> Any:
     from app.core.config import get_settings
     from app.domain.policy import policy_for
@@ -121,7 +155,7 @@ async def drain(deps: Any, workers: int = 1, timeout_s: float = 120) -> None:
 
 
 @pytest.fixture(scope="session")
-def database(tmp_path_factory: pytest.TempPathFactory, erp_app: Any) -> Path:
+def database(tmp_path_factory: pytest.TempPathFactory, erp_app: Any, webhook_url: str) -> Path:
     if not asyncio.run(_recreate_db()):
         pytest.skip("Postgres not reachable; run `docker compose up -d db`")
     tmp = tmp_path_factory.mktemp("p2p")
@@ -133,6 +167,7 @@ def database(tmp_path_factory: pytest.TempPathFactory, erp_app: Any) -> Path:
         RATE_LIMIT_PER_MINUTE="100000",
         RETRY_BASE_S="0.05",
         ENVIRONMENT="test",
+        SLACK_WEBHOOK_URL=webhook_url,
     )
     _clear_caches()
     backend = Path(__file__).resolve().parents[2]
