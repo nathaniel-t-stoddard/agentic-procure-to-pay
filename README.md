@@ -1,6 +1,6 @@
 # Agentic Procure-to-Pay
 
-[![ci](https://github.com/nstoddard17/agentic-procure-to-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/nstoddard17/agentic-procure-to-pay/actions/workflows/ci.yml)
+[![ci](https://github.com/nathaniel-t-stoddard/agentic-procure-to-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/nathaniel-t-stoddard/agentic-procure-to-pay/actions/workflows/ci.yml)
 
 Accounts payable automation that reads vendor invoices, matches them against purchase orders and goods
 receipts, and pays the clean ones with no one touching them. When an invoice doesn't match, an exception

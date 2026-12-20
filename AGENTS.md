@@ -85,7 +85,7 @@ Open items:
 - Extractor, matcher and playbook were written against this project's generator; the held-out layouts are
   the honest test (the extractor reads none of them; all go to a person).
 - The injection detector is a pattern tripwire; the guard and missing tools carry the guarantee.
-- CI has not yet run on GitHub; expect first-run fixes. Not deployed.
+- CI passes on GitHub (every job); keep it green. Not deployed.
 
 ## How to verify a change
 
