@@ -7,6 +7,7 @@ import json
 from typing import Any
 
 import httpx
+from sqlalchemy import text
 
 from tests.conftest import WORLD
 from tests.integration.conftest import drain, login
@@ -159,6 +160,66 @@ async def test_hold_for_receipt_rematches_when_goods_arrive(client: httpx.AsyncC
     assert pending(d)[0]["requiredRole"] in ("ap_manager", "controller")  # never straight through after a hold
 
 
+def keyed(x: dict[str, Any]) -> dict[str, Any]:
+    """What a clerk types in for a scanned invoice: its printed fields, from the ground truth."""
+    fields = (
+        "vendor_name",
+        "vendor_tax_id",
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "subtotal",
+        "tax",
+        "shipping",
+        "total",
+        "remit_account",
+        "remit_bank_name",
+        "notes",
+    )
+    entry = {k: x[k] for k in fields}
+    entry["po_reference"] = x["po_reference_printed"]
+    entry["lines"] = [
+        {k: ln[k] for k in ("description", "sku", "quantity", "unit_price", "amount")} for ln in x["lines"]
+    ]
+    return entry
+
+
+async def match_jobs(invoice_id: str) -> int:
+    from app.db.session import transaction
+
+    async with transaction() as conn:
+        return int(
+            (
+                await conn.execute(
+                    text("SELECT count(*) FROM jobs WHERE kind = 'match' AND invoice_id = :id"), {"id": invoice_id}
+                )
+            ).scalar_one()
+        )
+
+
+async def test_rematch_refuses_a_scan_nobody_has_keyed_in(client: httpx.AsyncClient, deps: Any) -> None:
+    clerk = await login(client, "jellis")
+    originals = {x.get("duplicate_of") for x in TRUTH.values()}
+    scan = next(x for x in TRUTH.values() if "scanned" in x["labels"] and x["invoice_id"] not in originals)
+    inv_id = scan["invoice_id"]
+    assert (await client.get(f"/api/invoices/{inv_id}", headers=clerk)).json()["status"] == "needs_entry"
+    before = await match_jobs(inv_id)
+
+    r = await client.post(f"/api/invoices/{inv_id}/rematch", headers=clerk)
+    assert r.status_code == 409
+    assert r.json()["detail"] == f"{inv_id} has not been keyed in yet; enter it first"
+    assert await match_jobs(inv_id) == before  # nothing queued to fail and leave it stuck in matching
+    assert (await client.get(f"/api/invoices/{inv_id}", headers=clerk)).json()["status"] == "needs_entry"
+
+    # manual entry is still the way out of needs_entry
+    r = await client.post(f"/api/invoices/{inv_id}/entry", json={"invoice": keyed(scan)}, headers=clerk)
+    assert r.status_code == 200, r.text
+    assert r.json()["status"] == "matching"
+    assert await match_jobs(inv_id) == before + 1
+    await drain(deps)
+    assert (await client.get(f"/api/invoices/{inv_id}", headers=clerk)).json()["status"] != "matching"
+
+
 async def test_manual_entry_of_a_scanned_original_catches_the_later_copy(client: httpx.AsyncClient, deps: Any) -> None:
     clerk = await login(client, "jellis")
     dup = next(
@@ -167,28 +228,7 @@ async def test_manual_entry_of_a_scanned_original_catches_the_later_copy(client:
         if x.get("duplicate_of") and "scanned" not in x["labels"] and "scanned" in TRUTH[x["duplicate_of"]]["labels"]
     )
     orig = TRUTH[dup["duplicate_of"]]
-    entry = {
-        k: orig[k]
-        for k in (
-            "vendor_name",
-            "vendor_tax_id",
-            "invoice_number",
-            "invoice_date",
-            "due_date",
-            "subtotal",
-            "tax",
-            "shipping",
-            "total",
-            "remit_account",
-            "remit_bank_name",
-            "notes",
-        )
-    }
-    entry["po_reference"] = orig["po_reference_printed"]
-    entry["lines"] = [
-        {k: ln[k] for k in ("description", "sku", "quantity", "unit_price", "amount")} for ln in orig["lines"]
-    ]
-    r = await client.post(f"/api/invoices/{orig['invoice_id']}/entry", json={"invoice": entry}, headers=clerk)
+    r = await client.post(f"/api/invoices/{orig['invoice_id']}/entry", json={"invoice": keyed(orig)}, headers=clerk)
     assert r.status_code == 200, r.text
     await drain(deps)
     d = (await client.get(f"/api/invoices/{orig['invoice_id']}", headers=clerk)).json()

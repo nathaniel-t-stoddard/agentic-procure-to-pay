@@ -590,6 +590,10 @@ async def approve_step(
 
 async def request_rematch(conn: AsyncConnection, actor: str, invoice_id: str, reason: str) -> dict[str, Any]:
     inv = await load(conn, invoice_id, lock=True)
+    # needs_entry -> matching belongs to manual entry: an invoice nobody has keyed in has nothing to match, and
+    # a queued match job would only fail its retries and leave the invoice stuck in matching.
+    if inv.status == "needs_entry" or not (inv.extraction or {}).get("invoice"):
+        raise Conflict(f"{invoice_id} has not been keyed in yet; enter it first")
     out = await transition(conn, invoice_id, "matching", actor, "invoice.rematch", {"reason": reason}, hold_reason=None)
     await conn.execute(
         text("UPDATE approvals SET status = 'cancelled' WHERE invoice_id = :id AND status = 'pending'"),
