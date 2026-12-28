@@ -2,6 +2,10 @@
 
 [![ci](https://github.com/nathaniel-t-stoddard/agentic-procure-to-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/nathaniel-t-stoddard/agentic-procure-to-pay/actions/workflows/ci.yml)
 
+![Agentic Procure-to-Pay preview: the app beside its headline result](docs/images/social-preview.png)
+
+[Live demo](https://nathaniel-stoddard.com/procure-to-pay) · [Case study](https://nathaniel-stoddard.com/work/agentic-procure-to-pay) · [Portfolio](https://nathaniel-stoddard.com)
+
 Accounts payable automation that reads vendor invoices, matches them against purchase orders and goods
 receipts, and pays the clean ones with no one touching them. When an invoice doesn't match, an exception
 agent investigates with read-only tools and proposes what to do. A person always makes the call, under
